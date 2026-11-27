@@ -2,17 +2,28 @@ import type { NextConfig } from "next";
 
 const isProd = process.env.NODE_ENV === "production";
 
+// domínios que o Google Ads (conversão e remarketing) usa quando ligado pelo Tag Manager
+const googleAds = [
+  "https://www.google.com",
+  "https://www.google.com.br",
+  "https://www.googleadservices.com",
+  "https://googleads.g.doubleclick.net",
+  "https://ad.doubleclick.net",
+  "https://pagead2.googlesyndication.com",
+].join(" ");
+
 // CSP estática (o site é 100% estático, então nada de nonce, que forçaria renderização dinâmica).
 // 'unsafe-inline' é necessário para os scripts e estilos que o próprio Next injeta no HTML.
 const csp = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${isProd ? "" : " 'unsafe-eval'"}`,
+  // googletagmanager e google-analytics: Google Tag Manager. Outra ferramenta ligada pelo GTM precisa entrar aqui.
+  `script-src 'self' 'unsafe-inline' https://www.googletagmanager.com ${googleAds}${isProd ? "" : " 'unsafe-eval'"}`,
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob:",
+  "img-src 'self' data: blob: https://*.googletagmanager.com https://*.google-analytics.com " + googleAds,
   "font-src 'self'",
   "media-src 'self'",
-  "connect-src 'self'",
-  "frame-src https://www.google.com",
+  "connect-src 'self' https://*.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com " + googleAds,
+  "frame-src https://www.google.com https://www.googletagmanager.com https://td.doubleclick.net",
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",

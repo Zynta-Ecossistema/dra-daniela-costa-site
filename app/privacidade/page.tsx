@@ -24,7 +24,7 @@ const itens = [
   ],
   [
     "Registros técnicos e cookies",
-    "A hospedagem do site pode registrar dados técnicos de acesso (como endereço IP e tipo de navegador) por segurança e funcionamento. Hoje o site não usa cookies de rastreamento nem de publicidade. O mapa do consultório é carregado do Google Maps e, ao ser exibido, o Google pode registrar dados técnicos de acesso segundo a política dele. Se ferramentas de medição forem adotadas no futuro, elas só serão ativadas depois do seu consentimento e esta política será atualizada.",
+    "A hospedagem do site pode registrar dados técnicos de acesso (como endereço IP e tipo de navegador) por segurança e funcionamento. Se você aceitar no aviso de cookies, o site usa o Google Tag Manager e o Google Ads para medir o acesso e a divulgação, o que pode incluir exibir anúncios a quem já visitou o site. Com ele, o Google e as ferramentas configuradas podem usar cookies e registrar dados como páginas visitadas, cliques, tipo de aparelho e endereço IP, segundo as próprias políticas. Os itens marcados na lista de situações não são enviados a essas ferramentas. Sem o seu aceite, essas ferramentas não são carregadas. Você pode mudar a escolha quando quiser em Preferências de cookies, no rodapé, ou apagar os cookies nas configurações do navegador. O mapa do consultório é carregado do Google Maps e, ao ser exibido, o Google pode registrar dados técnicos de acesso segundo a política dele.",
   ],
   [
     "Seus direitos",

@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Newsreader, Instrument_Sans } from "next/font/google";
 import "./globals.css";
+import { Cookies } from "@/components/Cookies";
 import { DOCTORALIA_URL, GOOGLE_URL } from "@/lib/site";
 
 const serif = Newsreader({
@@ -71,6 +72,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <style>{".reveal{opacity:1;transform:none}"}</style>
         </noscript>
         {children}
+        <Cookies />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(physician).replace(/</g, "\\u003c") }}

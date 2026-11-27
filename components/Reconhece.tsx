@@ -2,7 +2,7 @@
 
 import { useId, useState } from "react";
 import { Reveal } from "./Reveal";
-import { waLink, msgSintomas } from "@/lib/site";
+import { waLink, msgSintomas, MSG } from "@/lib/site";
 
 const itens = [
   "Acorda cansada(o), mesmo depois de dormir",
@@ -19,7 +19,14 @@ export function Reconhece() {
   const [aberto, setAberto] = useState(false);
   const listaId = useId();
 
-  const href = waLink(msgSintomas(itens.filter((_, i) => marcados[i])));
+  // Os sintomas nunca entram no href: ferramentas de medição leem o link clicado. A URL é montada só no clique.
+  function agendar(e: React.MouseEvent) {
+    e.preventDefault();
+    const url = waLink(msgSintomas(itens.filter((_, i) => marcados[i])));
+    const janela = window.open(url, "_blank");
+    if (janela) janela.opener = null;
+    else window.location.href = url;
+  }
 
   return (
     <section id="reconhece" className="border-y border-line bg-paper-2">
@@ -63,7 +70,7 @@ export function Reconhece() {
         </fieldset>
 
         <div className="mt-6">
-          <a href={href} target="_blank" rel="noopener noreferrer" className="btn btn-primary w-full sm:w-auto">
+          <a href={waLink(MSG.M2)} onClick={agendar} target="_blank" rel="noopener noreferrer" className="btn btn-primary w-full sm:w-auto">
             Agendar
           </a>
         </div>

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { BotaoPreferencias } from "./Cookies";
 
 export function Footer() {
   return (
@@ -32,6 +33,7 @@ export function Footer() {
             <Link href="/privacidade" className="underline underline-offset-4 decoration-paper/30 hover:text-paper">
               Política de Privacidade
             </Link>
+            <BotaoPreferencias className="cursor-pointer underline underline-offset-4 decoration-paper/30 hover:text-paper" />
           </p>
         </div>
       </div>
